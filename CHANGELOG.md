@@ -5,6 +5,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+### Fixed
+- The USB indicator could show “No goggles detected” even when macOS recognized the DJI Goggles 3.
+
 ## [1.2.0] – 2026-12-04
 
 First public download: a signed, notarized app that needs nothing else installed.

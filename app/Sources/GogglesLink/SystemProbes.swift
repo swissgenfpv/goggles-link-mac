@@ -10,11 +10,16 @@ enum SystemProbes {
     private static let maxDisplays: UInt32 = 16
     private static let logger = Logger(subsystem: "app.goggleslink.mac", category: "system")
 
+    static func djiUSBMatching() -> CFMutableDictionary? {
+        guard let matching = IOServiceMatching("IOUSBHostDevice") else { return nil }
+        (matching as NSMutableDictionary)[kIOPropertyMatchKey] = ["idVendor": djiVendorID]
+        return matching
+    }
+
     /// True when any DJI USB device is attached. Only the USB registry is read; nothing is opened
     /// or sent. Whether it is a Goggles 3 is decided later by the backend.
     static func djiDeviceOnUSB() -> Bool {
-        guard let matching = IOServiceMatching("IOUSBHostDevice") else { return false }
-        (matching as NSMutableDictionary)["idVendor"] = djiVendorID
+        guard let matching = djiUSBMatching() else { return false }
         var iterator: io_iterator_t = 0
         guard IOServiceGetMatchingServices(kIOMainPortDefault, matching, &iterator) == KERN_SUCCESS else {
             return false
